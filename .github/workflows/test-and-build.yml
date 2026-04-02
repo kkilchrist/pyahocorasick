@@ -1,4 +1,3 @@
-
 # Derived in part from https://github.com/google/brotli-wheels
 #
 # Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
@@ -43,9 +42,17 @@ jobs:
                 include:
                     - os: ubuntu-latest
                       arch: auto64
-                      type: manylinux2014
+                      type: manylinux2014-x86_64
                       build: "cp{310,311,312,313,314}-*"
                       CIBW_MANYLINUX_X86_64_IMAGE: manylinux2014
+                      CIBW_ARCHS_LINUX: x86_64
+
+                    - os: ubuntu-24.04-arm
+                      arch: auto64
+                      type: manylinux2014-aarch64
+                      build: "cp{310,311,312,313,314}-*"
+                      CIBW_ARCHS_LINUX: aarch64
+                      CIBW_MANYLINUX_AARCH64_IMAGE: manylinux2014
 
                     - os: macos-latest
                       arch: universal2
@@ -64,7 +71,9 @@ jobs:
                   CIBW_BUILD: ${{ matrix.build }}
                   CIBW_MANYLINUX_I686_IMAGE: ${{ matrix.CIBW_MANYLINUX_I686_IMAGE }}
                   CIBW_MANYLINUX_X86_64_IMAGE: ${{ matrix.CIBW_MANYLINUX_X86_64_IMAGE }}
+                  CIBW_MANYLINUX_AARCH64_IMAGE: ${{ matrix.CIBW_MANYLINUX_AARCH64_IMAGE }}
                   CIBW_ARCHS: ${{ matrix.arch }}
+                  CIBW_ARCHS_LINUX: ${{ matrix.CIBW_ARCHS_LINUX }}
                   CIBW_TEST_REQUIRES: pytest
                   CIBW_TEST_COMMAND: pytest -vvs {project}/tests
 
@@ -84,7 +93,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                os: [ubuntu-22.04, ubuntu-24.04, macos-14, macos-15, windows-2022, windows-2025]
+                os: [ubuntu-22.04, ubuntu-22.04-arm, ubuntu-24.04, ubuntu-24.04-arm, macos-14, macos-15, windows-2022, windows-2025]
                 python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
                 build_type: ["AHOCORASICK_UNICODE", "AHOCORASICK_BYTES"]
 
